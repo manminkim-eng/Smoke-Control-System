@@ -3,7 +3,7 @@
 const {chromium}=require(process.env.MM_PW||'playwright');const fs=require('fs');const path=require('path');const {setup,server}=require('./serve');
 const repo=path.resolve(process.argv[2]),out=path.resolve(process.argv[3]);fs.mkdirSync(out,{recursive:true});
 const VW=+(process.env.MM_VW||1440),VH=+(process.env.MM_VH||900),DSF=+(process.env.MM_DSF||1.25),PORT=8953;
-const HIDE='#pwa-banner,#pwa-hdr-btn,#sw-update-bar,.pwa-banner,.sw-update-bar{display:none!important} *{animation:none!important;transition:none!important}';
+const HIDE='#pwa-banner,#pwa-hdr-btn,#sw-update-bar,.pwa-banner,.sw-update-bar{display:none!important} *{animation:none!important;transition:none!important} .mm-hdr{position:static!important}';   /* 머리 고정(MM-HEADER)이 잘라 찍는 그림 윗부분을 가리므로 캡처 때만 푼다(2026-12-13) */
 const HELP=`window.__vis=e=>e&&e.getClientRects().length>0;
 window.__find=sel=>{if(sel.startsWith('up:')){const [n,q]=sel.slice(3).split('|');let e=document.querySelector(q);for(let i=0;i<+n&&e;i++)e=e.parentElement;return e;}
  if(sel.startsWith('box:')){const t=sel.slice(4);return [...document.querySelectorAll('.box')].find(b=>__vis(b)&&b.querySelector('.box-hd')&&b.querySelector('.box-hd').textContent.includes(t))||null;}
@@ -18,7 +18,7 @@ window.__fml=i=>{document.getElementById('modal').style.display='flex';document.
 window.__fmlClose=()=>{document.getElementById('modal').style.display='none';};`;
 const EXA="__ex('room_ge400_lt40','boundary','2','600','30')";
 const SHOTS=[
- {id:'s01_overview',pre:EXA+";window.scrollTo(0,0)",clip:'viewport',m:[['nth:.tab-btn|0','작업 탭 6개 + 계산서 출력'],['#mm-manual-btn','📘 매뉴얼 — 탭 막대 끝'],['.sum-bar','요약 바'],['.law-banner','핵심기준 띠'],['box:Ⅰ-0','프로젝트 정보']]},
+ {id:'s01_overview',pre:EXA+";window.scrollTo(0,0)",clip:'viewport',m:[['nth:.tab-btn|0','작업 탭 6개 + 계산서 출력'],['#mm-manual-btn','📘 매뉴얼 — 탭 막대 끝'],['.sum-bar','요약 바'],['box:Ⅰ-0','프로젝트 정보']]},
  {id:'s02_header',clip:'.site-header',m:[['.hdr-h1','도구 이름 · Ver-6.1'],['#mm-manual-btn','📘 매뉴얼 — 탭 막대 끝'],['.hdr-right','NFTC 501 · 시행 2024. 10. 1.'],['.tab-bar-wrap','탭 7개']]},
  {id:'s03_input',clip:'box:Ⅰ-1',m:[['up:1|#zone-type','예상제연구역 유형 5가지'],['up:1|#has-boundary','벽 / 벽(거실-통로만 제연경계) / 제연경계'],['up:2|#vert-dist','수직거리'],['up:2|#floor-area','바닥면적'],['up:1|#zone-count','제연구역 개수(참고)'],['div.tbl-note:has(+ #btn-calc)','400 ㎡ 미만 구획 안내 · 공동예상제연구역 범위 밖'],['#btn-calc','💨 배출량 계산']]},
  {id:'s04_result',clip:'#result-area',m:[['up:1|#r-ref-short','적용 조항'],['up:1|#r-q','필요 배출량'],['up:1|#r-ai','유입구 최소 면적(올림)'],['up:1|#r-judge','판정 · 경고'],['#r-formula','산출식']]},
