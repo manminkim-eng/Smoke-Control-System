@@ -18,8 +18,8 @@ window.__fml=i=>{document.getElementById('modal').style.display='flex';document.
 window.__fmlClose=()=>{document.getElementById('modal').style.display='none';};`;
 const EXA="__ex('room_ge400_lt40','boundary','2','600','30')";
 const SHOTS=[
- {id:'s01_overview',pre:EXA+";window.scrollTo(0,0)",clip:'viewport',m:[['nth:.tab-btn|0','작업 탭 6개 + 계산서 출력'],['#mm-manual-btn','📘 매뉴얼 — 탭 막대 끝'],['.sum-bar','요약 바'],['box:Ⅰ-0','프로젝트 정보']]},
- {id:'s02_header',clip:'.site-header',m:[['.hdr-h1','도구 이름 · Ver-6.1'],['#mm-manual-btn','📘 매뉴얼 — 탭 막대 끝'],['.hdr-right','NFTC 501 · 시행 2024. 10. 1.'],['.tab-bar-wrap','탭 7개']]},
+ {id:'s01_overview',pre:EXA+";window.scrollTo(0,0)",clip:'viewport',m:[['nth:.tab-btn|0','작업 탭 7개 + 계산서 출력'],['#mm-manual-btn','📘 매뉴얼 — 탭 막대 끝'],['.sum-bar','요약 바'],['box:Ⅰ-0','프로젝트 정보']]},
+ {id:'s02_header',clip:'.site-header',m:[['.hdr-h1','도구 이름 · Ver-6.1'],['#mm-manual-btn','📘 매뉴얼 — 탭 막대 끝'],['.hdr-right','NFTC 501 · 시행 2024. 10. 1.'],['.tab-bar-wrap','탭 8개']]},
  {id:'s03_input',clip:'box:Ⅰ-1',m:[['up:1|#zone-type','예상제연구역 유형 5가지'],['up:1|#has-boundary','벽 / 벽(거실-통로만 제연경계) / 제연경계'],['up:2|#vert-dist','수직거리'],['up:2|#floor-area','바닥면적'],['up:1|#zone-count','제연구역 개수(참고)'],['div.tbl-note:has(+ #btn-calc)','400 ㎡ 미만 구획 안내 · 공동예상제연구역 범위 밖'],['#btn-calc','💨 배출량 계산']]},
  {id:'s04_result',clip:'#result-area',m:[['up:1|#r-ref-short','적용 조항'],['up:1|#r-q','필요 배출량'],['up:1|#r-ai','유입구 최소 면적(올림)'],['up:1|#r-judge','판정 · 경고'],['#r-formula','산출식']]},
  {id:'s05_b_outlet',pre:"__ex('corr_outlet','wall','3.2','40','45')",clip:'#result-area',m:[['up:1|#r-q','표 2.3.1.2 — 40 m 초과 · 3 m 초과'],['up:1|#r-judge','⚠ 통로배출 전제 · 2 m 초과 사유'],['#r-formula','산출식']]},
@@ -32,7 +32,7 @@ const SHOTS=[
  {id:'s12_law_list',pre:"__tab('law');window.scrollTo(0,0)",clip:'box:Ⅵ-1',m:[]},
  {id:'s13_law_tbl',clip:'box:Ⅵ-2',m:[['nth:#tab-law .dt|1','표 2.3.2.1'],['nth:#tab-law .dt|2','표 2.3.2.2'],['nth:#tab-law .dt|3','표 2.3.1.2']]},
  {id:'s14_law_ref',clip:'box:Ⅵ-3',m:[]},
- {id:'s15_print',pre:EXA+";__tab('print');window.scrollTo(0,0)",wait:1200,clip:'viewport',m:[['#btn-jpg','🖼️ JPG 저장'],['.mm-btn-pdf','🖨️ 인쇄 · PDF'],['#rpt-outer','A4 미리보기']]},
+ {id:'s15_print',pre:EXA+";__tab('print');window.scrollTo(0,0)",wait:1200,clip:'viewport',m:[['#btn-jpg','🖼️ JPG 저장'],['.mm-btn-pdf','🖨️ 인쇄 · PDF'],['.rpt-pick','출력할 계산서 — 거실 / 부속실'],['#rpt-outer','A4 미리보기']]},
  {id:'s16_a4page',clip:'#report-zone',m:[]},
  {id:'s17_fml_howto',pre:"__fml(0)",wait:500,fixed:true,clip:'.fml-box',m:[]},
  {id:'s18_fml_eq',pre:"__fml(1)",wait:400,fixed:true,clip:'.fml-box',m:[]},
@@ -44,6 +44,12 @@ const SHOTS=[
  {id:'s26_bv_reason',pre:"__tab('zone');__set('za-input','600');__set('zd-input','38');__set('bw-input','0.6');__set('bv-input','2.4');__set('bv-reason','기존 보 하단 높이 2.4 m — 제연경계벽 연장 불가');__set('wl-input','45')",clip:'box:Ⅱ-3',post:"__set('bv-reason','');__set('bv-input','2');__tab('calc')",m:[['#bv-result','⚠ 수직거리 2 m 초과'],['#bv-reason-wrap','구조상 불가피 사유 칸']]},
  {id:'s27_check_rows',pre:"__tab('check');__set('pe-design','10000');__set('pe-meas','10500');__set('pi-design','9000');__set('pi-meas','8500');document.getElementById('pe-add').click();document.getElementById('pi-add').click();const rr=k=>[...document.querySelectorAll('#'+k+'-rows .perf-row')].pop();const sv=(e,v)=>{e.value=v;e.dispatchEvent(new Event('input',{bubbles:true}));};sv(rr('pe').querySelector('.pr-m'),'9800');sv(rr('pi').querySelector('.pr-m'),'8000');window.scrollTo(0,0)",clip:'#tab-check > .g-2',m:[['#pe-rows .perf-row','배출구 2 — 줄별 60 % 판정'],['#pe-rows .pr-del','✕ 줄 삭제'],['#pe-sum','배출구 합계 판정'],['#pi-sum','유입구 합계 △ — §2.10.3.3']]},
  {id:'s28_a4_review',pre:"['inc-zone','inc-duct','inc-power','inc-check'].forEach(i=>{document.getElementById(i).checked=true;});__tab('zone');__set('bv-input','2.4');__set('bv-reason','');"+EXA+";__tab('print')",wait:1200,clip:'hd:▣ 검토 결과',post:"['inc-zone','inc-duct','inc-power','inc-check'].forEach(i=>{document.getElementById(i).checked=false;});document.querySelectorAll('.perf-row').forEach(e=>e.remove());perfRender();__set('bv-input','2');__set('pe-design','20000');__set('pe-meas','13000');__set('pi-design','18000');__set('pi-meas','12000');__tab('calc')",m:[['row:② 수직거리','2 m 초과 — 사유 미기재'],['row:⑤ 유입구 합계','⚠ 일부 미달 — 배출량 충족으로 적합으로 봄(§2.10.3.3)']]},
+ // v6.1.16 (2026-12-16) — ⑦ 부속실 제연(NFTC 501A)
+ {id:'s29_sa_cond',pre:"__tab('sa');document.querySelector('#tab-sa details').open=true;window.scrollTo(0,0)",clip:'box:Ⅶ-1',post:"document.querySelector('#tab-sa details').open=false",m:[['up:1|#sa-mode','제연구역 선정 3가지'],['up:2|#sa-n','부속실(승강장) 수 N'],['#sa-side-box','면하는 옥내 → 방연풍속'],['up:1|#sa-sp','스프링클러 → 최소차압'],['up:2|#sa-p','설계 차압'],['up:2|#sa-fr','자동폐쇄장치 · 마찰력'],['up:2|#sa-dw','개방 출입문 한 짝'],['#tab-sa details','관용값(해설서)']]},
+ {id:'s30_sa_leak',clip:'box:Ⅶ-2',m:[['nth:#sa-rows tr|0','제연구역 → 옥내 문'],['nth:#sa-rows tr|1','부속실 ↔ 계단실 문'],['nth:#sa-rows tr|2','계단실 → 옥외 문'],['nth:#tab-sa th|5','틈새면적 합계 — 자동 계산'],['#sa-add','＋ 줄 추가']]},
+ {id:'s31_sa_duct',clip:'box:Ⅶ-3',m:[['up:2|#sa-ductw','급기 수직풍도 → 풍속'],['up:2|#sa-ductl','수평 풍도 → 강판 두께'],['up:1|#sa-exh','유입공기 배출 방식'],['#sa-shaft-box','배출용 수직풍도 길이']]},
+ {id:'s32_sa_result',clip:'box:Ⅶ-4',m:[['nth:#sa-out .rc|0','누설량'],['nth:#sa-out .rc|1','방연풍량'],['nth:#sa-out .rc|2','급기량'],['nth:#sa-out .rc|3','급기송풍기 풍량'],['nth:#sa-out tr td:nth-child(2)|1','문 여는 힘 — 110 N 판정'],['#sa-go','부속실 계산서 보기']]},
+ {id:'s33_sa_a4',pre:"document.getElementById('sa-go').click()",wait:1200,clip:'#report-zone',post:"document.querySelector('input[name=\"rpt-mode\"][value=\"room\"]').checked=true;buildReport();__tab('calc')",m:[]},
 ];
 (async()=>{
  const s=await server(repo,PORT);const b=await chromium.launch();
@@ -93,6 +99,9 @@ const SHOTS=[
   __tab('duct');__set('ws-type','suction');__set('ws-a','1');__set('ws-q','54014.4');const ws={q:54014.4,a:1,result:tx('ws-result'),judge:tx('ws-judge')};
   __tab('check');__set('pe-design','10000');__set('pe-meas','5996');const pe={design:10000,meas:5996,pct:tx('pe-pct'),judge:tx('pe-judge')};
   __set('pe-design','20000');__set('pe-meas','13000');__set('ws-q','40000');__set('ws-a','0.8');__tab('calc');return {ws,pe};});
+ // v6.1.16 — 부속실 제연 예제 D(화면 기본값) · 동시 · 계단실 단독
+ EX.SA=await pg.evaluate(()=>{const x=saInput(),f=o=>{const r=SA501A.calc({...x,...o});if(!r.ok)throw r.err.join();return r;};
+  return {x:x,D:f({}),both:f({mode:'both'}),stair:f({mode:'stair',rows:x.rows.map(r=>r.path==='io'?{...r,cnt:0}:r)}),sp:f({sp:true}),n21:f({N:21,rows:x.rows.map((r,i)=>i<2?{...r,cnt:21}:r)})};});
  fs.writeFileSync(path.join(out,'_example.json'),JSON.stringify(EX,null,1));
  const mctx=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2,serviceWorkers:'block',isMobile:true,hasTouch:true,locale:'ko-KR'});await setup(mctx);
  const mp=await mctx.newPage();await mp.goto(`http://127.0.0.1:${PORT}/index.html`);await mp.waitForTimeout(1500);await mp.addStyleTag({content:HIDE});await mp.evaluate(HELP);
